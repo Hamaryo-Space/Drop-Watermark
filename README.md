@@ -2,6 +2,37 @@
 
 このプログラムは写真の下部に Apple スタイルのフッターを追加し、その上に Exif データ（カメラモデル、焦点距離、F 値、シャッタースピード、ISO、撮影日時）を表示します。
 
+## Web 版
+
+ブラウザだけで動く Web 版が `web/` ディレクトリにあります（Vite + React + TypeScript）。画像はサーバーに送信されず、Exif の解析からフッターの描画・Exif の引き継ぎまで、すべてブラウザ内（Canvas API）で処理されます。
+
+### ローカルで起動
+
+```
+cd web
+npm install
+npm run dev
+```
+
+### ビルド
+
+```
+cd web
+npm run build   # web/dist に静的ファイルを出力
+```
+
+`main` ブランチの `web/` 配下に変更が push されると、GitHub Actions（`.github/workflows/deploy-pages.yml`）が GitHub Pages へ自動デプロイします（リポジトリ設定で Pages のソースを「GitHub Actions」にしてください）。
+
+### 機能
+
+- 写真のドラッグ＆ドロップ / ファイル選択（複数可）
+- Exif（機種名・焦点距離・F 値・シャッタースピード・ISO・撮影日時）の自動読み取り
+- カメラメーカーに応じたフッター切り替え（Apple / Sony / Canon / Nikon / Ricoh）
+- 詳細フッター / 標準フッター の 2 モード（CLI 版の `--specific-footer` / 通常出力に対応）
+- 元画像の Exif を出力 JPEG に引き継ぎ（向きは描画時に補正）
+
+## CLI 版（Python）
+
 ## 必要条件
 
 - Python 3.6 以上
